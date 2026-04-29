@@ -506,4 +506,8 @@
     <string name="toolbar_title_activity_about_device">About device</string>
     <string name="toolbar_title_activity_scanner">Scanner</string>
     <string name="screen_time">Screen time</string>
+    <string name="changelog">Changelog</string>
+    <string name="changelog_type_new">New</string>
+    <string name="changelog_type_fix">Fix</string>
+    <string name="changelog_type_improve">Improve</string>
 </resources>

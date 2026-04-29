@@ -6,7 +6,6 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.ParcelFileDescriptor;
-import android.os.RemoteException;
 import android.system.ErrnoException;
 
 import androidx.annotation.CheckResult;

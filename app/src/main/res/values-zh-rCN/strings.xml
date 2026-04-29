@@ -456,4 +456,8 @@
     <string name="toolbar_title_activity_about_device">关于设备</string>
     <string name="toolbar_title_activity_scanner">扫描器</string>
     <string name="screen_time">屏幕时间</string>
+    <string name="changelog">更新日志</string>
+    <string name="changelog_type_new">新增</string>
+    <string name="changelog_type_fix">修复</string>
+    <string name="changelog_type_improve">改进</string>
 </resources>

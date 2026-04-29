@@ -21,6 +21,7 @@ import java.util.Objects;
 
 import io.github.muntashirakon.AppManager.BuildConfig;
 import io.github.muntashirakon.AppManager.R;
+import io.github.muntashirakon.AppManager.changelog.ChangelogRecyclerAdapter;
 import io.github.muntashirakon.AppManager.misc.HelpActivity;
 import io.github.muntashirakon.dialog.AlertDialogBuilder;
 import io.github.muntashirakon.dialog.ScrollableDialogBuilder;
@@ -34,7 +35,10 @@ public class AboutPreferences extends PreferenceFragment {
         mModel = new ViewModelProvider(requireActivity()).get(MainPreferencesViewModel.class);
         Preference versionPref = Objects.requireNonNull(findPreference("version"));
         versionPref.setSummary(String.format(Locale.getDefault(), "%s (%d)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
-        versionPref.setOnPreferenceClickListener(preference -> true);
+        versionPref.setOnPreferenceClickListener(preference -> {
+            mModel.loadChangeLog();
+            return true;
+        });
         // User manual
         ((Preference) Objects.requireNonNull(findPreference("user_manual")))
                 .setOnPreferenceClickListener(preference -> {
@@ -91,18 +95,18 @@ public class AboutPreferences extends PreferenceFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         // Observe Changelog
-//        mModel.getChangeLog().observe(getViewLifecycleOwner(), changelog -> {
-//            View v = View.inflate(requireContext(), R.layout.dialog_whats_new, null);
-//            RecyclerView recyclerView = v.findViewById(android.R.id.list);
-//            recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
-//            ChangelogRecyclerAdapter adapter = new ChangelogRecyclerAdapter();
-//            recyclerView.setAdapter(adapter);
-//            adapter.setAdapterList(changelog.getChangelogItems());
-//            new AlertDialogBuilder(requireActivity(), true)
-//                    .setTitle(R.string.changelog)
-//                    .setView(recyclerView)
-//                    .show();
-//        });
+        mModel.getChangeLog().observe(getViewLifecycleOwner(), changelog -> {
+            View v = View.inflate(requireContext(), R.layout.dialog_whats_new, null);
+            RecyclerView recyclerView = v.findViewById(android.R.id.list);
+            recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
+            ChangelogRecyclerAdapter adapter = new ChangelogRecyclerAdapter();
+            recyclerView.setAdapter(adapter);
+            adapter.setAdapterList(changelog.getChangelogItems());
+            new AlertDialogBuilder(requireActivity(), true)
+                    .setTitle(R.string.changelog)
+                    .setView(recyclerView)
+                    .show();
+        });
     }
 
 }

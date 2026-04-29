@@ -2,15 +2,15 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="AppThemeOverlay" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
-<!--        <item name="android:statusBarColor">#99000000</item>-->
-<!--        <item name="android:navigationBarColor">#99000000</item>-->
+        <item name="android:statusBarColor">#99000000</item>
+        <item name="android:navigationBarColor">#99000000</item>
     </style>
 
     <style name="AppTheme" parent="AppThemeOverlay">
-        <item name="android:overlapAnchor">false</item>
-        <item name="overlapAnchor">false</item>
         <item name="navigationIcon">@drawable/ic_keyboard_backspace</item>
+
         <item name="android:colorBackground">?colorSurface</item>
+
         <!-- Medium title should've been 18sp, not 16 -->
         <item name="textAppearanceTitleMedium">@style/TextAppearance.AppTheme.TitleMedium</item>
 
@@ -74,7 +74,7 @@
         <!-- Popup Menu -->
         <item name="popupMenuStyle">@style/Widget.AppTheme.PopupMenu</item>
         <item name="listPopupWindowStyle">@style/Widget.AppTheme.PopupMenu.ListPopupWindow</item>
-        <item name="android:contextPopupMenuStyle" >
+        <item name="android:contextPopupMenuStyle" tools:targetApi="N">
             @style/Widget.AppTheme.PopupMenu.ContextMenu
         </item>
         <item name="actionOverflowButtonStyle">@style/Widget.AppTheme.PopupMenu.OverflowButton</item>
@@ -90,9 +90,9 @@
         <item name="android:windowAllowReturnTransitionOverlap">true</item>
     </style>
 
-<!--    <style name="AppTheme.Black" parent="AppTheme">-->
-<!--        <item name="materialFullScreenAlertDialogTheme">@style/AppTheme.Black</item>-->
-<!--    </style>-->
+    <style name="AppTheme.Black" parent="AppTheme">
+        <item name="materialFullScreenAlertDialogTheme">@style/AppTheme.Black</item>
+    </style>
 
     <style name="AppTheme.TransparentBackground" parent="AppTheme">
         <item name="android:background">@null</item>
@@ -105,9 +105,9 @@
         <item name="android:windowNoTitle">true</item>
     </style>
 
-<!--    <style name="AppTheme.TransparentBackground.Black" parent="AppTheme.TransparentBackground">-->
-<!--        <item name="materialFullScreenAlertDialogTheme">@style/AppTheme.Black</item>-->
-<!--    </style>-->
+    <style name="AppTheme.TransparentBackground.Black" parent="AppTheme.TransparentBackground">
+        <item name="materialFullScreenAlertDialogTheme">@style/AppTheme.Black</item>
+    </style>
 
     <!-- Animation for full-screen alert dialog -->
     <style name="AppTheme.FullScreenDialog.Animation" parent="">
