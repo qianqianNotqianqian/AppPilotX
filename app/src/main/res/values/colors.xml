@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_foreground">#FFFFFF</color>
+    <color name="ic_launcher_background">#38aeeb</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="green">#00FF00</color>
+    <color name="red">#FF0000</color>
+
+    <color name="stopped">@color/blue_mountain</color>
+    <color name="blue_mountain">#09868b</color>
+    <color name="highlight">#FFFF9F</color>
+    <color name="salem_green">#1b8654</color>
+    <color name="electric_red">#ff0028</color>
+    <color name="disabled_user">#FF8A80</color>
+    <color name="tracker">#FFFF8017</color> <!-- dark orange -->
+    <color name="red_orange">#fc5226</color>
+    <color name="orange">#e05915</color>
+    <color name="running">#EA80FC</color>
+    <color name="lilac_bush_purple">#8267b8</color>
+    <color name="pumpkin_orange">#ff8017</color>
+    <color name="fm_icon_background">@color/m3_sys_color_light_on_surface_variant</color>
+    <color name="fm_symbolic_link">#f37785</color>
+</resources>

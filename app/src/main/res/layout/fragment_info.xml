@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<io.github.muntashirakon.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fitsSystemWindows="true"
+    app:fastScrollerEnabled="true">
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/infoLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp"
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/icon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="6dp"
+                android:nextFocusDown="@id/label"
+                tools:ignore="contentDescription"
+                tools:srcCompat="@mipmap/ic_launcher" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:nextFocusUp="@id/icon"
+                android:nextFocusDown="@id/packageName"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textIsSelectable="true"
+                tools:ignore="TouchTargetSizeCheck"
+                tools:text="@string/app_name" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/packageName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:nextFocusUp="@id/label"
+                android:nextFocusDown="@id/version"
+                android:textIsSelectable="true"
+                android:textStyle="italic"
+                tools:ignore="TouchTargetSizeCheck"
+                tools:text="io.github.muntashirakon.AppManager.debug" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/version"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:nextFocusUp="@id/packageName"
+                android:nextFocusDown="@id/tagCloud"
+                android:textIsSelectable="true"
+                tools:ignore="TouchTargetSizeCheck"
+                tools:text="v10.2.0 (1001)" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <io.github.muntashirakon.widget.FlowLayout
+            android:id="@+id/tagCloud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:nextFocusUp="@id/version"
+            android:nextFocusDown="@id/horizontal_layout"
+            android:paddingHorizontal="6dp"
+            android:visibility="gone"
+            tools:listItem="@layout/item_chip" />
+
+        <io.github.muntashirakon.widget.NestedScrollableHost
+            android:id="@+id/horiLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="12dp"
+            android:visibility="gone">
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layoutDirection="ltr">
+
+                <io.github.muntashirakon.widget.RoundedFirstAndLastChildViewGroup
+                    android:id="@+id/horizontal_layout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:nextFocusUp="@id/tagCloud"
+                    android:paddingVertical="6dp"
+                    android:nextFocusDown="@android:id/list"
+                    tools:listItem="@layout/item_app_info_action" />
+
+            </HorizontalScrollView>
+
+        </io.github.muntashirakon.widget.NestedScrollableHost>
+
+        <io.github.muntashirakon.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            tools:listitem="@layout/item_info" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</io.github.muntashirakon.widget.NestedScrollView>

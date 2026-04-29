@@ -1,0 +1,509 @@
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_sort_by_name">Sort by name</string>
+    <string name="app_sort_by_size">Sort by size</string>
+    <string name="app_sort_by_package">Sort by package name</string>
+    <string name="app_sort_by_update_time">Sort by install time</string>
+    <string name="app_sort_ascending">Ascending</string>
+    <string name="app_sort_descending">Descending</string>
+    <string name="toolbar_title_activity_application_manager">App Manager</string>
+    <string name="sdk_info">targetSdk: %1$s, minSdk: %2$d</string>
+    <string name="toolbar_title_activity_null_title">Component Manager</string>
+    <string name="toolbar_title_activity_app_components">Component Manager</string>
+    <string name="toolbar_title_activity_app_information">App Details</string>
+    <string name="toolbar_title_activity_help">Help</string>
+    <string name="missing_image_urls">Invalid parameters. Please ensure the URL is correct.</string>
+    <string name="missing_position">Image position not specified or out of range</string>
+    <string name="missing_exception_message">Key parameters missing. Please ensure parameters are passed correctly to show crash details.</string>
+    <string name="missing_user_answer">Required parameters missing. Please check input parameters.</string>
+    <string name="missing_package_name">Required parameters missing. Please check input parameters.</string>
+    <string name="missing_file_path">Required parameters missing. Please check input parameters.</string>
+    <string name="dialog_title">Title</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_confirm">OK</string>
+    <string name="action_accept">Accept</string>
+    <string name="action_decline">Decline</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_select_sort">Sort by</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_sort_order">Sort order</string>
+    <string name="action_search">Search</string>
+    <string name="action_init" translatable="false">Init......</string>
+    <string name="action_launch">Launch</string>
+    <string name="action_view_manifest" translatable="false">Manifest</string>
+    <string name="action_uninstall">Uninstall</string>
+    <string name="action_install">Install</string>
+    <string name="action_info_setting">Setting info</string>
+    <string name="action_copy_package">Package copied</string>
+    <string name="search_hint">Search app name or package name…</string>
+    <string name="app_deleted">App has been uninstalled</string>
+    <string name="app_not_open">Unable to open this application</string>
+    <string name="apk_size">Size</string>
+    <string name="apk_version">Version</string>
+    <string name="apk_sdk">target: min:</string>
+    <string name="apk_package">Package</string>
+    <string name="apk_name">Name</string>
+    <string name="no_value">Unknown</string>
+    <string name="version_name_with_code" translatable="false">%1$s (%2$d)</string>
+    <string name="layout_analyze">Layout Analyzer</string>
+    <!-- ABI Architecture Type -->
+    <string name="abi_no_native">No native libraries</string>
+    <string name="abi_64bit">64-bit app</string>
+    <string name="abi_32bit">32-bit app</string>
+    <string name="abi_unknown">Unknown architecture</string>
+    <!-- App Info Page -->
+    <string name="info_source_dir">Source directory</string>
+    <string name="info_data_dir">Data directory</string>
+    <string name="info_protected_data_dir">Protected data directory</string>
+    <string name="info_native_lib_dir">Native JNI library directory</string>
+
+    <string name="info_apk_size">APK size</string>
+    <string name="info_data_size">Data size</string>
+    <string name="info_cache_size">Cache size</string>
+    <string name="info_total_size">Total size</string>
+
+    <string name="info_min_sdk">Minimum SDK version</string>
+    <string name="info_target_sdk">Target SDK version</string>
+    <string name="info_flags">Flags</string>
+    <string name="info_primary_abi">Primary ABI</string>
+
+    <string name="info_install_time">Install time</string>
+    <string name="info_update_time">Update time</string>
+    <string name="info_uid">User ID (UID)</string>
+    <string name="info_main_activity">Main activity</string>
+
+    <string name="info_load_failed">Load failed</string>
+    <string name="info_unknown_error">Unknown error</string>
+    <string name="info_java_only">Java only</string>
+    <string name="info_none">None</string>
+    <string name="info_get_failed">Failed to get</string>
+    <string name="info_unknown">Unknown</string>
+    <string name="info_app_name">App name</string>
+    <string name="info_system_app">System app</string>
+    <string name="info_user_app">User App</string>
+    <string name="info_app_type">App type</string>
+    <string name="info_package_name">Package name</string>
+    <string name="info_version_name">Version name</string>
+    <string name="info_version_code">Version code</string>
+    <string name="title_select_layout">Select layout (%1$d total)</string>
+    <string name="toolbar_title_activity_user_manual">User Manual</string>
+    <!-- Signature Page -->
+    <string name="title_signatures">App Signatures</string>
+    <string name="signature_verified">✅ Verified</string>
+    <string name="signature_invalid">❌ Invalid package name</string>
+    <string name="signature_no_cert">❌ No signing certificate</string>
+    <string name="signature_load_failed">❌ Failed to load signature</string>
+    <string name="signature_scheme_v1">Signature scheme: v1</string>
+    <string name="signature_scheme_v2">Signature scheme: v2</string>
+    <string name="signature_scheme_v3">Signature scheme: v3</string>
+    <string name="signature_scheme_v4">Signature scheme: v4</string>
+
+    <string name="signature_certificate">Certificate Info</string>
+    <string name="signature_cert_subject">Subject:</string>
+    <string name="signature_cert_issuer">Issuer:</string>
+    <string name="signature_cert_not_before">Valid from:</string>
+    <string name="signature_cert_not_after">Expires on:</string>
+    <string name="signature_cert_serial_number">Serial number:</string>
+    <string name="signature_cert_version">Version:</string>
+    <string name="signature_cert_valid">Valid</string>
+
+    <string name="signature_check_sum">Checksum</string>
+    <string name="signature_md5">MD5:</string>
+    <string name="signature_sha1">SHA-1:</string>
+    <string name="signature_sha256">SHA-256:</string>
+    <string name="signature_sha384">SHA-384:</string>
+    <string name="signature_sha512">SHA-512:</string>
+
+    <string name="signature_algorithm">Signature Algorithm</string>
+    <string name="signature_algorithm_name">Algorithm:</string>
+    <string name="signature_algorithm_oid">Algorithm OID:</string>
+
+    <string name="signature_hash_failed">Calculation failed</string>
+    <string name="signature_cert_validity">Validity:</string>
+    <string name="msg_failed_get_info">Failed to obtain information: %1$s</string>
+    <string name="tab_info">Info</string>
+    <string name="tab_activity">Activities</string>
+    <string name="tab_service">Services</string>
+    <string name="tab_receiver">Receivers</string>
+    <string name="tab_provider">Providers</string>
+    <string name="tab_permission">Permissions</string>
+    <string name="tab_signature">Signatures</string>
+    <string name="tab_libs">Libs</string>
+    <string name="java" translatable="false">Java</string>
+    <string name="manifest_viewer" translatable="false">Manifest</string>
+    <string name="choose_split_apk">Choose split APK</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_as">Save as…</string>
+    <string name="action_share">Share</string>
+    <string name="word_wrap">Word wrap</string>
+    <string name="action_replace_all">Replace all</string>
+    <string name="action_replace">Replace</string>
+    <string name="exit_confirmation">Exit confirmation</string>
+    <string name="file_modified_are_you_sure">File has been modified. Discard all changes and exit?</string>
+    <string name="read_only_file">Read-only file</string>
+    <string name="read_only_file_warning">Changes cannot be written to this file. It may be located on a volume where App Manager does not have write access. Would you like to save it elsewhere?</string>
+    <plurals name="search_results">
+        <item quantity="other">%d results</item>
+    </plurals>
+    <string name="search_option_match_case">Match case</string>
+    <string name="search_option_whole_word">Whole word</string>
+    <string name="search_option_regex">Regular expression</string>
+    <string name="line_separator">Line separator</string>
+    <string name="failed">Failed</string>
+    <string name="saved_successfully">Saved successfully</string>
+    <string name="saving_failed">Saving failed, please try again.</string>
+    <string name="action_scanner">Scanner</string>
+    <string name="search_type_contains">Contains</string>
+    <string name="search_type_prefix">Prefix</string>
+    <string name="search_type_regular_expressions">Regex</string>
+    <string name="search_type_suffix">Suffix</string>
+    <string name="all_classes">All classes</string>
+    <string name="toggle_class_listing">Toggle class listing</string>
+    <string name="no_tracker_class">No tracker classes</string>
+    <string name="loading">Loading…</string>
+    <string name="binary_32_bit">32 Bit</string>
+    <string name="binary_64_bit">64 Bit</string>
+    <string name="endianness_little_endian">Little endian</string>
+    <string name="endianness_big_endian">Big endian</string>
+    <string name="so_type_shared_library">Shared library</string>
+    <string name="so_type_executable">Executable</string>
+    <plurals name="classes">
+        <item quantity="one">%1$d class</item>
+        <item quantity="other">%1$d classes</item>
+    </plurals>
+    <plurals name="usage_months">
+        <item quantity="one">%1$d mo</item>
+        <item quantity="other">%1$d mos</item>
+    </plurals>
+    <plurals name="usage_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="usage_hours">
+        <item quantity="one">%1$d hr</item>
+        <item quantity="other">%1$d hrs</item>
+    </plurals>
+    <plurals name="usage_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d mins</item>
+    </plurals>
+    <plurals name="usage_seconds">
+        <item quantity="one">%1$d sec</item>
+        <item quantity="other">%1$d secs</item>
+    </plurals>
+    <string name="usage_less_than_a_minute">Less than a minute</string>
+    <string name="tap_to_see_details">Tap to see details</string>
+    <string name="lib_details">Library details</string>
+    <string name="no_libs">No libraries</string>
+    <plurals name="libraries">
+        <item quantity="one">%1$d library</item>
+        <item quantity="other">%1$d libraries</item>
+    </plurals>
+    <string name="ago">ago</string>
+    <string name="running">Running</string>
+    <string name="scanner">Scanner</string>
+    <string name="_undefined">Undefined</string>
+    <string name="usage_access">Usage access</string>
+    <string name="apk_checksums">APK checksums</string>
+    <string name="found_trackers">Found trackers:</string>
+    <string name="tracker_details">Tracker details</string>
+    <string name="tracker_classes">Tracker classes</string>
+    <string name="no_tracker_found">No tracker found</string>
+    <plurals name="tracker_and_classes">
+        <item quantity="one">1 tracker with <xliff:g id="class_no" example="50">%1$d</xliff:g> class</item>
+        <item quantity="other">1 tracker with <xliff:g id="class_no" example="50">%1$d</xliff:g> classes</item>
+    </plurals>
+    <plurals name="two_trackers_and_classes">
+        <item quantity="one">2 trackers with <xliff:g id="class_no" example="50">%1$d</xliff:g> classes</item>
+        <item quantity="other">2 trackers with <xliff:g id="class_no" example="50">%1$d</xliff:g> classes</item>
+    </plurals>
+    <plurals name="other_trackers_and_classes">
+        <item quantity="one"><xliff:g id="tracker_no" example="8">%1$d</xliff:g> trackers with <xliff:g id="class_no" example="50">%2$d</xliff:g> classes</item>
+        <item quantity="other"><xliff:g id="tracker_no" example="8">%1$d</xliff:g> trackers with <xliff:g id="class_no" example="50">%2$d</xliff:g> classes</item>
+    </plurals>
+    <plurals name="no_of_times_opened">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <string name="exodus_link">\u03b5xodus link</string>
+    <string name="second_degree_tracker_note">² prefix indicates that the trackers are in the <a href="https://etip.exodus-privacy.eu.org/">ETIP stand-by list</a> i.e., whether they are actual trackers are still being investigated.</string>
+    <string name="os_version">OS version</string>
+    <string name="bootloader">Bootloader</string>
+    <string name="brand_name">Brand</string>
+    <string name="model">Model</string>
+    <string name="board_name">Board</string>
+    <string name="manufacturer">Manufacturer</string>
+    <string name="kernel">Kernel</string>
+    <string name="sdk_min">Min</string>
+    <string name="sdk_max">Target</string>
+    <string name="sdk_flags">Flags</string>
+    <string name="sdk" translatable="false">SDK</string>
+    <string name="security">Security</string>
+    <string name="patch_level">Patch level</string>
+    <string name="user_root">Use root</string>
+    <string name="debuggable">Debuggable</string>
+    <string name="root">Root</string>
+    <string name="no_root">No root</string>
+    <string name="selinux">SELinux</string>
+    <string name="permissive">Permissive</string>
+    <string name="hardware">Hardware</string>
+    <string name="screen">Screen</string>
+    <string name="density">Density</string>
+    <string name="enforcing">Enforcing</string>
+    <string name="encryption">Encryption</string>
+    <string name="pref_encryption_msg">Encryption for backups.</string>
+    <string name="verified_boot">Verified boot</string>
+    <string name="android_verified_bootloader_version">AVB version</string>
+    <string name="security_providers">Security providers</string>
+    <string name="support_architectures">Supported architectures</string>
+    <string name="features">Features</string>
+    <string name="cpu">CPU</string>
+    <string name="graphics">Graphics</string>
+    <string name="no_of_cores">Cores</string>
+    <string name="gles_version">OpenGL ES version</string>
+    <string name="vendor">Vendor</string>
+    <string name="memory">Memory</string>
+    <string name="vulkan_version">Vulkan version</string>
+    <string name="battery_technology">Technology</string>
+    <string name="battery_health">Health</string>
+    <string name="battery_capacity">Capacity</string>
+    <string name="battery">Battery</string>
+    <string name="scaling_factor">Scaling factor</string>
+    <string name="size">Size</string>
+    <string name="window_size">Window size</string>
+    <string name="refresh_rate">Refresh rate</string>
+    <string name="languages">Languages</string>
+    <string name="users">Users</string>
+    <string name="apps">Apps</string>
+    <string name="system">System</string>
+    <string name="user">User</string>
+    <string name="total_size">Total</string>
+    <string name="unencrypted">Unencrypted</string>
+    <string name="encrypted">Encrypted</string>
+    <string name="state_unknown">Unknown</string>
+    <string name="about_device">About the device</string>
+    <string name="about_app">About the app</string>
+    <string name="pref_about_device_msg">Basic device info including Android system, CPU, GPU, RAM, battery, etc.</string>
+    <string name="pref_about_app_msg">Developer</string>
+    <string name="code_editor">Code editor</string>
+    <string name="toolbar_title_activity_terminal_emulator">Terminal</string>
+    <string name="toolbar_title_activity_code_editor">Code editor</string>
+    <string name="no_usage_in_this_time_range">No usage in this time range</string>
+    <string name="toolbar_title_activity_app_usage">App usage</string>
+    <string name="usage_weekly">Weekly</string>
+    <string name="usage_today">Today</string>
+    <string name="usage_7_days">Last 7 days</string>
+    <string name="sort_by_app_label">App label</string>
+    <string name="sort_by_package_name">Package name</string>
+    <string name="sort_by_last_used">Last used</string>
+    <string name="sort_by_screen_time">Screen time</string>
+    <string name="sort_by_times_opened">Times opened</string>
+    <string name="sort_by_mobile_data">Mobile data</string>
+    <string name="sort_by_wifi_data">Wi-Fi data</string>
+    <string name="grant_usage_access">Grant usage access</string>
+    <string name="grant_usage_acess_message">Used to display app usage info.</string>
+    <string name="action_go">Go</string>
+    <string name="action_go_back">Go back</string>
+    <string name="usage_access_not_supported">Could not request usage access, as the corresponding settings page does not exist.</string>
+    <string name="bar_chart_content_description">Bar chart with %d data points.</string>
+    <string name="goto_previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="pref_version_changelog">Version/changelog</string>
+    <string name="license">License</string>
+    <string name="license_message" translatable="false"><a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General
+        Public License v3.0</a></string>
+    <string name="copyright_message" translatable="false">© 2020–2025 <a href="https://github.com/MuntashirAkon">Muntashir Al-Islam</a></string>
+    <string name="usage_times_opened">Times opened</string>
+    <string name="usage_last_used">Last used</string>
+    <string name="usage_mobile_data">Mobile data</string>
+    <string name="usage_wifi_data">Wi-Fi data</string>
+    <string name="data_usage_msg">Data usage</string>
+    <string name="user_id">User ID</string>
+    <string name="source_code">Source code</string>
+    <string name="source_code_links" translatable="false"><a href="https://github.com/MuntashirAkon/AppManager">GitHub</a> •
+        <a href="https://codeberg.org/muntashir/AppManager">Codeberg</a> •
+        <a href="https://gitlab.com/muntashir/AppManager">GitLab</a> •
+        <a href="https://0xacab.org/muntashir/AppManager">Riseup</a> •
+        <a href="https://git.sr.ht/~muntashir/AppManager">sourcehut</a></string>
+    <string name="community">Community</string>
+    <string name="community_links" translatable="false"><a href="https://matrix.to/#/#appmanager:matrix.org">Matrix</a> •
+        <a href="https://t.me/AppManagerChannel">Telegram</a> •
+        <a href="https://x.com/AppManagerNews">Twitter/X</a> •
+        <a href="https://floss.social/@appmanager">Mastodon</a></string>
+    <string name="website">Website</string>
+    <string name="website_message" translatable="false">https://muntashirakon.github.io/AppManager</string>
+    <string name="third_party">Third-party libraries and icons</string>
+    <string name="third_party_message" translatable="false">-
+        <a href="https://github.com/zhanghai/AndroidFastScroll">AndroidFastScroll</a> (Apache 2.0)
+        \n- <a href="https://github.com/LSPosed/AndroidHiddenApiBypass">AndroidHiddenApiBypass</a> (Apache 2.0)
+        \n- <a href="https://github.com/MuntashirAkon/apk-parser">APK-parser</a> (BSD 2-Clause)
+        \n- <a href="https://github.com/MuntashirAkon/apksig-android">apksig for android</a> (Apache 2.0)
+        \n- <a href="https://github.com/REAndroid/ARSCLib">ARSCLib</a> (Apache 2.0)
+        \n- <a href="https://github.com/bcgit/bc-java">Bouncy Castle</a> (MIT)
+        \n- <a href="https://commons.apache.org/proper/commons-compress/">Commons Compress</a> (Apache 2.0)
+        \n- <a href="https://github.com/dkanada/frost">Frost</a> Icons (GPLv3.0)
+        \n- <a href="https://github.com/RikkaApps/HiddenApiRefinePlugin">HiddenApiRefinePlugin</a> (MIT)
+        \n- <a href="https://github.com/skylot/jadx">JADX</a> (Apache 2.0)
+        \n- <a href="https://github.com/MuntashirAkon/libadb-android">LibADB</a> (Apache 2.0/GPLv3.0)
+        \n- <a href="https://github.com/topjohnwu/libsu">libsu</a> (Apache 2.0)
+        \n- <a href="https://github.com/material-components/material-components-android">Material Components</a> (Apache 2.0)
+        \n- <a href="https://github.com/google/material-design-icons">Material Design Icons</a> (Apache 2.0)
+        \n- <a href="https://github.com/google/smali">smali/baksmali</a> (BSD 3-Clause and Apache 2.0)
+        \n- <a href="https://github.com/Rosemoe/sora-editor">sora-editor</a> (LGPL-2.1)
+        \n- <a href="https://github.com/MuntashirAkon/spake2-java">SPAKE2 for Java</a> (GPLv3.0)
+        \n- <a href="https://github.com/MuntashirAkon/sun-security-android">sun.security for Android</a> (GPL-2.0 \"Classpath Exception\")
+        \n- <a href="https://github.com/MuntashirAkon/unapkm-android">UnAPKM Android</a> (Apache 2.0)</string>
+    <string name="get_help">Get help</string>
+    <string name="credits">Credits</string>
+    <string name="credits_message">To the authors of
+        \n- The Android Open Source Project
+        \n- <a href="https://github.com/zhaobozhen/libraries">Absinthe\'s libraries</a>
+        \n- <a href="https://github.com/butzist/ActivityLauncher">Activity Launcher</a>
+        \n- <a href="https://bitbucket.org/oF2pks/fdroid-applications-info">Apps_packages Info</a>
+        \n- <a href="https://github.com/zhaobao/AppsMonitor">AppsMonitor</a>
+        \n- <a href="https://github.com/8enet/AppOpsX">AppOpsX</a>
+        \n- <a href="https://github.com/gabrielemariotti/changeloglib">ChangeLog Library</a>
+        \n- <a href="https://bitbucket.org/oF2pks/fdroid-classyshark3xodus">ClassySharkAndroid</a>
+        \n- <a href="https://github.com/billthefarmer/editor">Editor</a>
+        \n- <a href="https://github.com/Raival-e/File-Explorer">File Explorer</a>
+        \n- <a href="https://github.com/nex3z/FlowLayout">FlowLayout</a>
+        \n- <a href="https://github.com/k3b/intent-intercept">Intent Intercept</a>
+        \n- <a href="https://github.com/YarikSOffice/lingver">Lingver</a>
+        \n- <a href="https://github.com/topjohnwu/Magisk">Magisk</a>
+        \n- <a href="https://github.com/zhanghai/MaterialFiles">Material Files</a>
+        \n- <a href="https://github.com/pluscubed/matlog">MatLog</a>
+        \n- <a href="https://github.com/matrix-org/matrix-android-sdk">Matrix Android SDK</a>
+        \n- <a href="https://github.com/jensstein/oandbackup">OAndBackup</a>
+        \n- <a href="https://github.com/open-keychain/open-keychain">Open Keychain</a>
+        \n- <a href="https://github.com/Aefyr/SAI">SAI</a>
+        \n- <a href="https://github.com/RikkaApps/Shizuku">Shizuku</a>
+        \n- <a href="https://github.com/eclipse/tm4e">tm4e</a>
+        \n- <a href="https://github.com/tuyafeng/Watt">Watt</a></string>
+    <string name="discussions_site" translatable="false">https://github.com/MuntashirAkon/AppManager/issues</string>
+    <string name="usage_daily_bar_chart_accessibility_description">Usage at %1$s is %2$.0f minutes. Bar %3$d of %4$d</string>
+    <string name="usage_weekly_hours_bar_chart_accessibility_description">Usage on %1$s is %2$.lf hours. Bar %3$d of %4$d</string>
+    <string name="usage_weekly_minutes_bar_chart_accessibility_description">Usage on %1$s is %2$.0f minutes. Bar %3$d of %4$d</string>
+    <string name="usage_bar_chart_y_axis_label_minute">%.0f min</string>
+    <string name="usage_bar_chart_y_axis_label_hour">%.0f hr</string>
+    <string name="usage_bar_chart_tooltip_minutes">%1$s • %2$.0f minutes</string>
+    <string name="usage_bar_chart_tooltip_hours">%1$s • %2$.1f hours</string>
+    <string name="usage_this_week">This week</string>
+    <string name="usage_last_week">Last week</string>
+    <string name="usage_yesterday">Yesterday</string>
+    <string name="done">Done</string>
+    <string name="operation_running">Operation running…</string>
+    <string name="waiting_for_wifi">Waiting for Wi-Fi</string>
+    <string name="touchscreen_no_touch">No touch</string>
+    <string name="touchscreen_stylus">Stylus</string>
+    <string name="touchscreen_finger">Finger</string>
+    <string name="navigation_no_nav">No nav</string>
+    <string name="navigation_dial_pad">Dial pad</string>
+    <string name="navigation_trackball">Trackball</string>
+    <string name="navigation_wheel">Wheel</string>
+    <string name="keyboard_type">Keyboard type</string>
+    <string name="keyboard_no_keys">No keys</string>
+    <string name="keyboard_qwerty">QWERTY</string>
+    <string name="keyboard_12_keys">12 key</string>
+    <string name="copied_to_clipboard">Copied to clipboard.</string>
+    <string name="orientation_follow_locale">Follow locale</string>
+    <string name="orientation_left_to_right">Left to right</string>
+    <string name="orientation_right_to_left">Right to left</string>
+    <string name="orientation_unspecified">Unspecified</string>
+    <string name="orientation_behind">Behind</string>
+    <string name="orientation_full_sensor">Full sensor</string>
+    <string name="orientation_full_user">Full user</string>
+    <string name="orientation_locked">Locked</string>
+    <string name="orientation_no_sensor">No sensor</string>
+    <string name="orientation_landscape">Landscape</string>
+    <string name="orientation_portrait">Portrait</string>
+    <string name="orientation_reverse_portrait">Reverse portrait</string>
+    <string name="orientation_reverse_landscape">Reverse landscape</string>
+    <string name="orientation_user">User</string>
+    <string name="orientation_sensor_landscape">Sensor landscape</string>
+    <string name="orientation_sensor_portrait">Sensor portrait</string>
+    <string name="orientation_sensor">Sensor</string>
+    <string name="orientation_user_landscape">User landscape</string>
+    <string name="orientation_user_portrait">User portrait</string>
+    <string name="empty" translatable="false" />
+    <string name="_null" translatable="false">null</string>
+    <string name="launch_mode_multiple">Multiple</string>
+    <string name="launch_mode_single_instance">Single instance</string>
+    <string name="launch_mode_single_task">Single task</string>
+    <string name="launch_mode_single_top">Single top</string>
+    <string name="state_sleeping">Sleeping</string>
+    <string name="state_device_io">Device I/O</string>
+    <string name="state_trace_stop">Trace stop</string>
+    <string name="state_dead">Dead</string>
+    <string name="state_zombie">Zombie</string>
+    <string name="state_parked">Parked</string>
+    <string name="state_idle">Idle</string>
+    <string name="state_wake_kill">Wake kill</string>
+    <string name="state_waking">Waking</string>
+    <string name="state_high_priority">High priority</string>
+    <string name="state_low_priority">Low priority</string>
+    <string name="state_locked_memory">Locked memory</string>
+    <string name="state_session_leader">Session leader</string>
+    <string name="state_foreground">Foreground</string>
+    <string name="state_multithreaded">Multithreaded</string>
+    <string name="stopped">Stopped</string>
+    <string name="disable">Disable</string>
+    <string name="enable">Enable</string>
+    <string name="none">None</string>
+    <string name="working_on_adb_mode">Working on ADB mode</string>
+    <string name="warning_working_on_root_mode">Warning: Working on root instead of ADB mode.</string>
+    <string name="warning_working_on_system_mode">Warning: Working on system instead of ADB mode.</string>
+    <string name="netpolicy_reject_background_data">Reject background data</string>
+    <string name="netpolicy_reject_metered_background_data">Reject background data on metered networks</string>
+    <string name="netpolicy_reject_metered_data">Reject data on metered networks</string>
+    <string name="netpolicy_allow_metered_background_data">Allow background data on metered networks even when Data Saver is on</string>
+    <string name="netpolicy_allow_background_data">Allow background data when Data Saver is on</string>
+    <string name="netpolicy_reject_cellular_data">Reject cellular data</string>
+    <string name="netpolicy_reject_vpn_data">Reject VPN data</string>
+    <string name="netpolicy_reject_wifi_data">Reject Wi-Fi data</string>
+    <string name="netpolicy_disable_network_access">Disable network access</string>
+    <string name="netpolicy_cannot_be_modified_for_core_apps">Net policy cannot be modified for Android core apps.</string>
+    <string name="unknown_net_policy">Unknown netpolicy (%1$s - %2$X)</string>
+    <string name="backup_apk_files">APK files</string>
+    <string name="external_data">External data</string>
+    <string name="internal_data">Internal data</string>
+    <string name="adb_data">ADB data</string>
+    <string name="adb_data_description">Back up data in ADB format. This option supersedes \"Internal data\" and \"External data\" options.</string>
+    <string name="backup_obb_media">OBB and media</string>
+    <string name="backup_apk_files_description">Back up APK files from the source directory, including splits.</string>
+    <string name="backup_internal_data_description">Back up internal data folders.</string>
+    <string name="backup_external_data_description">Back up external data folders.</string>
+    <string name="backup_obb_media_description">Back up OBB and media folders.</string>
+    <string name="backup_cache">Cache</string>
+    <string name="backup_cache_description">Back up <b>cache</b>, <b>no_cache</b> and <b>no_backup</b> folders.</string>
+    <string name="backup_extras">Extras</string>
+    <string name="backup_extras_description">Back up app permissions, battery saving and data usage options, MagiskHide status, SSAID, etc. <font fgcolor="#ff0000">Depending on the permissions, not all extras can be restored.</font></string>
+    <string name="rules">Rules</string>
+    <string name="backup_rules_description">Back up rules configured within App Manager. <font fgcolor="#ff0000">Depending on the permissions, not all rules can be reapplied during restore.</font></string>
+    <string name="backup_multiple">Back up multiple</string>
+    <string name="backup_multiple_description">Create a separate <i>named</i> backup instead of the base backup.</string>
+    <string name="backup_skip_signature_checks_description">Restore backups that either fail checksum verification or have different APK signatures than their prior backups.</string>
+    <string name="backup_custom_users">Custom users</string>
+    <string name="backup_custom_users_description">Perform backups only for the specified users</string>
+    <string name="skip_signature_checks">Skip signature checks</string>
+    <string name="adb_pairing_instruction">Please navigate to the developer options to enable wireless debugging and generate a pairing code. Click <b>Manual</b> if you\'ve already opened the developer options.</string>
+    <string name="adb_pairing_searching_for_port">Searching…</string>
+    <string name="adb_pairing_stop_searching">Stop</string>
+    <string name="adb_pairing_input_pairing_code">Pairing code</string>
+    <string name="adb_pairing_pairing_code">Pairing code</string>
+    <string name="adb_pairing_found_pairing_service_with_port">Found a service with port %d</string>
+    <string name="adb_pairing_pairing_in_progress">Pairing…</string>
+    <string name="adb_pairing_retry_pairing">Retry</string>
+    <string name="wireless_debugging">Wireless debugging</string>
+    <string name="paired_successfully">Paired.</string>
+    <string name="pref_filter_pattern_default" translatable="false">ResourceType|memtrack|android.os.Debug|BufferItemConsumer|DPM.*|MDM.*|ChimeraUtils|BatteryExternalStats.*|chatty.*|DisplayPowerController|WidgetHelper|WearableService|DigitalWidget.*|^ANDR-PERF-.*</string>
+    <string name="toolbar_title_activity_settings">Settings</string>
+    <string name="toolbar_title_activity_audio_player">Audio player</string>
+    <string name="toolbar_title_activity_explore">File explorer</string>
+    <string name="action_close">close</string>
+    <string name="toolbar_title_activity_about_app">About app</string>
+    <string name="toolbar_title_activity_about_device">About device</string>
+    <string name="toolbar_title_activity_scanner">Scanner</string>
+    <string name="screen_time">Screen time</string>
+</resources>

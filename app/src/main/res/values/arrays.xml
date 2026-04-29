@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string-array name="usage_interval_dropdown_list">
+        <item>@string/usage_daily</item>
+        <item>@string/usage_weekly</item>
+    </string-array>
+    <string name="usage_daily">Daily</string>
+</resources>

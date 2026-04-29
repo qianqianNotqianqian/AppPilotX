@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+plugins {
+    id('com.android.library')
+}
+
+android {
+    namespace 'io.github.muntashirakon.io'
+    compileSdk BuildConfig.COMPILE_SDK
+    buildToolsVersion = BuildConfig.BUILD_TOOLS_VERSION
+
+    defaultConfig {
+        minSdk BuildConfig.MIN_SDK
+        targetSdk BuildConfig.TARGET_SDK
+    }
+
+    compileOptions {
+        encoding "UTF-8"
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        aidl true
+        buildConfig true
+    }
+}
+
+dependencies {
+    compileOnly project(path: ':hiddenapi')
+
+    implementation project(path: ':libcore:compat')
+
+    api libs.androidX.documentfile
+
+    implementation libs.androidX.annotation
+}

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.AppPilotX" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar" >
+        <item name="android:overlapAnchor">false</item>
+        <item name="overlapAnchor">false</item>
+        <item name="android:optional">true</item>
+
+        <!-- 中等字号标题本应使用18sp，而非16sp -->
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.AppTheme.TitleMedium</item>
+
+        <item name="materialFullScreenAlertDialogTheme">@style/AppTheme</item>
+        <item name="bottomSheetDialogTheme">@style/AppTheme.BottomSheetDialog</item>
+        <item name="checkboxStyle">@style/Widget.AppTheme.CompoundButton.CheckBox</item>
+        <item name="chipStyle">@style/Widget.AppTheme.Chip.Assist</item>
+        <item name="chipGroupStyle">@style/Widget.AppTheme.ChipGroup</item>
+        <item name="chipStandaloneStyle">@style/Widget.AppTheme.Chip.Input</item>
+        <item name="floatingActionButtonStyle">@style/Widget.AppTheme.Button.FAB</item>
+        <item name="materialAlertViewStyle">@style/Widget.AppTheme.MaterialAlertView</item>
+        <item name="materialCalendarTheme">@style/Widget.AppTheme.MaterialCalendar</item>
+        <item name="materialCardViewStyle">@style/Widget.AppTheme.CardView.Filled</item>
+        <item name="materialDividerStyle">@style/Widget.AppTheme.Divider</item>
+        <item name="materialSwitchStyle">@style/Widget.AppTheme.MaterialSwitch.Large</item>
+        <item name="searchViewStyle">@style/Widget.AppTheme.SearchView</item>
+        <item name="textInputStyle">@style/Widget.AppTheme.TextInputLayout</item>
+        <item name="materialSpinnerStyle">@style/Widget.AppTheme.MaterialSpinner</item>
+        <item name="toolbarStyle">@style/Widget.AppTheme.MaterialToolbar</item>
+        <item name="multiSelectionActionsView">@style/Widget.AppTheme.MultiSelectionActionsView</item>
+
+        <!-- 偏好设置 -->
+        <item name="preferenceStyle">@style/Preference.M3</item>
+        <item name="alertPreferenceStyle">@style/Preference.M3.Alert</item>
+        <item name="checkBoxPreferenceStyle">@style/Preference.M3.CheckBoxPreference</item>
+        <item name="dialogPreferenceStyle">@style/Preference.M3.DialogPreference</item>
+        <item name="primaryButtonPreferenceStyle">@style/Preference.M3.ButtonPreference.Primary</item>
+        <item name="topSwitchPreferenceStyle">@style/Preference.M3.TopSwitchPreference</item>
+        <item name="dropdownPreferenceStyle">@style/Preference.DropDown.Material</item>
+        <item name="editTextPreferenceStyle">@style/Preference.M3.DialogPreference.EditTextPreference</item>
+        <item name="preferenceCategoryStyle">@style/Preference.M3.Category</item>
+        <item name="preferenceCategoryTitleTextAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="preferenceCategoryTitleTextColor">?attr/colorPrimary</item>
+        <item name="preferenceFragmentCompatStyle">@style/PreferenceFragment.Material</item>
+        <item name="preferenceFragmentListStyle">@style/PreferenceFragmentList.Material</item>
+        <item name="preferenceFragmentStyle">@style/PreferenceFragment.Material</item>
+        <item name="preferenceScreenStyle">@style/Preference.M3.PreferenceScreen</item>
+        <item name="seekBarPreferenceStyle">@style/Preference.SeekBarPreference.Material</item>
+        <item name="switchPreferenceStyle">@style/Preference.M3.SwitchPreference</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.M3.SwitchPreferenceCompat</item>
+
+        <!-- 列表项 -->
+        <item name="android:textAppearanceListItem">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textAppearanceListItemSecondary">@style/TextAppearance.AppTheme.BodyMedium.Secondary</item>
+        <item name="listItemMarginVertical">1dp</item>
+        <item name="listItemMarginHorizontal">@dimen/padding_small</item>
+        <item name="listItemPaddingVertical">@dimen/padding_small</item>
+        <item name="listItemPaddingHorizontal">?android:attr/listPreferredItemPaddingStart</item>
+        <item name="listItemCornerRadius">24dp</item>
+        <item name="listItemIndicatorWidth">9dp</item>
+
+        <!-- 对话框 -->
+        <item name="materialAlertDialogListItemTextStyle">@style/MaterialAlertDialog.Material3.Body.Text.Large</item>
+
+        <!-- 弹出菜单 -->
+        <item name="popupMenuStyle">@style/Widget.AppTheme.PopupMenu</item>
+        <item name="listPopupWindowStyle">@style/Widget.AppTheme.PopupMenu.ListPopupWindow</item>
+        <item name="android:contextPopupMenuStyle" >
+            @style/Widget.AppTheme.PopupMenu.ContextMenu
+        </item>
+        <item name="actionOverflowButtonStyle">@style/Widget.AppTheme.PopupMenu.OverflowButton</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.AppTheme.PopupMenu.Overflow</item>
+        <item name="popupMenuBackground">@drawable/popup_menu_background</item>
+        <item name="listChoiceBackgroundIndicator">@drawable/popup_menu_item_background</item>
+        <item name="android:dropDownListViewStyle">@style/Widget.AppTheme.PopupMenu.DropDown</item>
+
+        <!-- 杂项 -->
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowAllowEnterTransitionOverlap">true</item>
+        <item name="android:windowAllowReturnTransitionOverlap">true</item>
+    </style>
+
+    <style name="Base.AppTheme" parent="Theme.AppPilotX"/>
+
+    <!-- 1. 封装 AppBarLayout 所有公共属性 -->
+    <style name="Widget.MyApp.AppBarLayout" parent="Widget.Material3.AppBarLayout">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:backgroundTint">@android:color/transparent</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="liftOnScroll">false</item>
+    </style>
+
+    <!-- 2. 封装 CollapsingToolbarLayout 所有公共属性 -->
+    <style name="Widget.MyApp.CollapsingToolbar" parent="Widget.Material3.CollapsingToolbar.Medium">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">?attr/collapsingToolbarLayoutMediumSize</item>
+        <!-- 文字样式 -->
+        <item name="collapsedTitleTextAppearance">?textAppearanceTitleLarge</item>
+        <item name="collapsedTitleTextColor">?attr/colorOnSurface</item>
+        <item name="expandedTitleTextAppearance">?textAppearanceHeadlineLarge</item>
+        <item name="expandedTitleTextColor">?attr/colorOnSurface</item>
+        <item name="expandedTitleMarginStart">24dp</item>
+        <item name="contentScrim">@android:color/transparent</item>
+        <item name="layout_scrollFlags">scroll|exitUntilCollapsed|snap</item>
+        <item name="titleCollapseMode">scale</item>
+    </style>
+
+    <!-- 3. 封装 MaterialToolbar 所有公共属性 -->
+    <style name="Widget.MyApp.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">?attr/actionBarSize</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <!-- 折叠模式 -->
+        <item name="layout_collapseMode">pin</item>
+        <!-- 导航图标 -->
+        <item name="navigationIcon">@drawable/ic_arrow_back</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="ItemTitle">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ItemDescTitle">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="ImageViewShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+        <item name="cornerFamilyTopLeft">rounded</item>
+        <item name="cornerFamilyTopRight">rounded</item>
+        <item name="cornerFamilyBottomLeft">rounded</item>
+        <item name="cornerFamilyBottomRight">rounded</item>
+        <item name="cornerSizeTopLeft">12dp</item>
+        <item name="cornerSizeTopRight">12dp</item>
+        <item name="cornerSizeBottomLeft">12dp</item>
+        <item name="cornerSizeBottomRight">12dp</item>
+    </style>
+
+    <style name="TabLayout">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="tabBackground">@android:color/transparent</item>
+        <item name="tabIndicator">@drawable/tab_selected_chip_background</item>
+        <item name="tabIndicatorColor">?colorSecondaryContainer</item>
+        <item name="tabIndicatorFullWidth">true</item>
+        <item name="tabIndicatorGravity">stretch</item>
+        <item name="tabIndicatorAnimationMode">fade</item>
+        <item name="tabIconTint">?colorPrimary</item>
+        <item name="tabMinWidth">0dp</item>
+        <item name="tabMode">auto</item>
+        <item name="tabPaddingEnd">12dp</item>
+        <item name="tabPaddingStart">12dp</item>
+        <item name="tabRippleColor">@android:color/transparent</item>
+        <item name="tabSelectedTextColor">?colorOnSecondaryContainer</item>
+        <item name="tabTextAppearance">@style/TabTextAppearance</item>
+        <item name="tabTextColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TabTextAppearance" parent="TextAppearance.Design.Tab">
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <style name="Widget.AppTheme.AppWidgetOverlay" parent="android:Widget">
+        <item name="android:id">@android:id/background</item>
+        <item name="android:background">?android:attr/colorBackground</item>
+        <item name="android:padding">?attr/appWidgetPadding</item>
+    </style>
+
+    <style name="AppTheme.AppWidgetContainer" parent="Base.AppTheme">
+        <item name="appWidgetRadius">24dp</item>
+        <item name="appWidgetPadding">16dp</item>
+        <item name="appWidgetInnerRadius">4dp</item>
+    </style>
+
+    <style name="Widget.AppTheme.AppWidget" parent="Widget.AppTheme.AppWidgetOverlay" />
+
+    <style name="Widget.AppTheme.BarChartView" parent="android:Widget">
+        <!-- Bar appearance -->
+        <item name="barColor">?attr/colorPrimaryContainer</item>
+        <item name="selectedBarColor">?attr/colorPrimary</item>
+        <item name="minBarWidth">8dp</item>
+        <item name="maxBarWidth">24dp</item>
+        <item name="valueOnTopOfBar">false</item>
+
+        <!-- Grid appearance -->
+        <item name="gridColor">?attr/colorOutline</item>
+        <item name="gridStrokeWidth">1dp</item>
+        <item name="gridLineCount">6</item>
+        <item name="gridLabelsOnLeft">true</item>
+
+        <!-- Label appearance -->
+        <item name="textColor">?attr/colorOutline</item>
+        <item name="textSize">@dimen/font_size_medium</item>
+        <item name="yAxisFormat">@null</item>
+        <item name="emptyText">@string/no_usage_in_this_time_range</item>
+
+        <!-- Touch line appearance -->
+        <item name="touchLineColor">?attr/colorOutline</item>
+        <item name="touchLineWidth">2dp</item>
+
+        <!-- Tooltip appearance -->
+        <item name="tooltipBackgroundColor">?attr/colorSurfaceInverse</item>
+        <item name="tooltipTextColor">?attr/colorOnSurfaceInverse</item>
+        <item name="tooltipCornerRadius">6dp</item>
+    </style>
+
+    <style name="AppTheme.TransparentBackground" parent="Base.AppTheme">
+        <item name="android:background">@null</item>
+        <item name="background">@null</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+</resources>

@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+plugins {
+    id('com.android.library')
+}
+
+android {
+    namespace 'io.github.muntashirakon.AppManager.compat'
+    compileSdk BuildConfig.COMPILE_SDK
+    buildToolsVersion = BuildConfig.BUILD_TOOLS_VERSION
+
+    defaultConfig {
+        minSdk BuildConfig.MIN_SDK
+        targetSdk BuildConfig.TARGET_SDK
+    }
+
+    compileOptions {
+        encoding "UTF-8"
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    compileOnly project(path: ':hiddenapi')
+
+    api libs.androidX.annotation
+
+    // Unit Testing
+    testImplementation libs.junit
+    testImplementation libs.robolectric
+}

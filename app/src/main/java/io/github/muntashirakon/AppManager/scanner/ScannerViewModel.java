@@ -1,0 +1,356 @@
+package io.github.muntashirakon.AppManager.scanner;
+
+import android.app.Application;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.util.Pair;
+
+import androidx.annotation.AnyThread;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.WorkerThread;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicIntegerArray;
+import java.util.regex.Pattern;
+
+import io.github.muntashirakon.AppManager.BuildConfig;
+import io.github.muntashirakon.AppManager.R;
+import io.github.muntashirakon.AppManager.StaticDataset;
+import io.github.muntashirakon.AppManager.fm.ContentType2;
+import io.github.muntashirakon.AppManager.logs.Log;
+import io.github.muntashirakon.AppManager.scanner.vt.VirusTotal;
+import io.github.muntashirakon.AppManager.scanner.vt.VtFileReport;
+import io.github.muntashirakon.AppManager.self.filecache.FileCache;
+import io.github.muntashirakon.AppManager.settings.FeatureController;
+import io.github.muntashirakon.AppManager.utils.DigestUtils;
+import io.github.muntashirakon.AppManager.utils.ExUtils;
+import io.github.muntashirakon.AppManager.utils.FileUtils;
+import io.github.muntashirakon.AppManager.utils.MultithreadedExecutor;
+import io.github.muntashirakon.algo.AhoCorasick;
+import io.github.muntashirakon.io.Path;
+import io.github.muntashirakon.io.Paths;
+import io.github.muntashirakon.io.fs.DexFileSystem;
+import io.github.muntashirakon.io.fs.VirtualFileSystem;
+
+public class ScannerViewModel extends AndroidViewModel {
+    private static final Pattern SIG_TO_IGNORE = Pattern.compile("^(android(|x)|com\\.android|com\\.google\\.android|java(|x)|j\\$\\.(util|time)|\\w\\d?(\\.\\w\\d?)+)\\..*$");
+    @Nullable
+    private final VirusTotal mVt;
+    private final FileCache mFileCache = new FileCache();
+    private final MultithreadedExecutor mExecutor = MultithreadedExecutor.getNewInstance();
+    private final MutableLiveData<PackageInfo> mPackageInfoLiveData = new MutableLiveData<>();
+    private final MutableLiveData<List<String>> mAllClassesLiveData = new MutableLiveData<>();
+    private final MutableLiveData<Pair<String, String>[]> mApkChecksumsLiveData = new MutableLiveData<>();
+    private final MutableLiveData<ArrayList<String>> mMissingClassesLiveData = new MutableLiveData<>();
+    private final MutableLiveData<List<SignatureInfo>> mTrackerClassesLiveData = new MutableLiveData<>();
+    private final MutableLiveData<List<SignatureInfo>> mLibraryClassesLiveData = new MutableLiveData<>();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final MutableLiveData<VtFileReport> mVtFileReportLiveData = new MutableLiveData<>();
+    private final MutableLiveData<String> mPithusReportLiveData = new MutableLiveData<>();
+    private File mApkFile;
+    private List<String> mAllClasses;
+    private List<String> mTrackerClasses;
+    private Collection<String> mNativeLibraries;
+    @Nullable
+    private String mPackageName;
+    private Uri mApkUri;
+    private int mDexVfsId;
+    private boolean mIsSummaryLoaded = false;
+    private CountDownLatch mWaitForFile;
+
+    public ScannerViewModel(@NonNull Application application) {
+        super(application);
+        mVt = VirusTotal.getInstance();
+    }
+
+    public Uri getApkUri() {
+        return mApkUri;
+    }
+
+    public void setApkUri(@NonNull Uri apkUri) {
+        mApkUri = apkUri;
+    }
+
+    @Nullable
+    public File getApkFile() {
+        return mApkFile;
+    }
+
+    public void setApkFile(@Nullable File apkFile) {
+        mApkFile = apkFile;
+    }
+
+    @Nullable
+    public String getPackageName() {
+        return mPackageName;
+    }
+
+    public Uri getUriFromClassName(String className) throws FileNotFoundException {
+        Log.d("URI_DEBUG", "查询类名：" + className);
+
+        Path fsRoot = VirtualFileSystem.getFsRoot(mDexVfsId);
+        Log.d("URI_DEBUG", "fsRoot 是否为空：" + (fsRoot == null));
+
+        if (fsRoot == null) {
+            throw new FileNotFoundException("FS Root not found.");
+        }
+
+        // 拼接路径
+        String smaliPath = className.replace('.', '/') + ".smali";
+        Log.d("URI_DEBUG", "拼接的文件路径：" + smaliPath);
+
+        // 查找文件
+        Path targetFile = fsRoot.findFile(smaliPath);
+        Log.d("URI_DEBUG", "findFile 返回：" + targetFile);
+
+        if (targetFile == null) {
+            Log.e("URI_DEBUG", "❌ 文件未找到：" + smaliPath);
+            throw new FileNotFoundException("File not found: " + smaliPath);
+        }
+
+        Uri uri = targetFile.getUri();
+        Log.d("URI_DEBUG", "✅ 最终获取 URI：" + uri);
+        return uri;
+    }
+
+    @AnyThread
+    public void loadSummary() {
+        if (mIsSummaryLoaded) return;
+        mIsSummaryLoaded = true;
+        mWaitForFile = new CountDownLatch(1);
+        // Cache files
+        mExecutor.submit(() -> {
+            Thread.currentThread().setPriority(Thread.MAX_PRIORITY);
+            try {
+                cacheFileIfRequired();
+            } finally {
+                mWaitForFile.countDown();
+            }
+        });
+        // Generate APK checksums
+        mExecutor.submit(this::generateApkChecksumsAndFetchScanReports);
+        // Load package info
+        mExecutor.submit(this::loadPackageInfo);
+        // Load all classes
+        mExecutor.submit(() -> {
+            Thread.currentThread().setPriority(Thread.MAX_PRIORITY);
+            loadAllClasses();
+            loadTrackers();
+        });
+    }
+
+    public Collection<String> getNativeLibraries() {
+        return mNativeLibraries;
+    }
+
+    public LiveData<List<SignatureInfo>> trackerClassesLiveData() {
+        return mTrackerClassesLiveData;
+    }
+
+    // 对外数据
+    public LiveData<List<String>> allClassesLiveData() {
+        return mAllClassesLiveData;
+    }
+
+    public LiveData<List<SignatureInfo>> libraryClassesLiveData() {
+        return mLibraryClassesLiveData;
+    }
+
+    @NonNull
+    public LiveData<Pair<String, String>[]> apkChecksumsLiveData() {
+        return mApkChecksumsLiveData;
+    }
+
+    @NonNull
+    public LiveData<PackageInfo> packageInfoLiveData() {
+        return mPackageInfoLiveData;
+    }
+
+    public List<String> getAllClasses() {
+        return mAllClasses;
+    }
+
+    public List<String> getTrackerClasses() {
+        return mTrackerClasses;
+    }
+
+    public void setTrackerClasses(List<String> trackerClasses) {
+        mTrackerClasses = trackerClasses;
+    }
+
+    @WorkerThread
+    private void loadPackageInfo() {
+        waitForFile();
+        PackageManager pm = getApplication().getPackageManager();
+        PackageInfo packageInfo = pm.getPackageArchiveInfo(mApkFile.getAbsolutePath(), 0);
+        if (packageInfo != null) {
+            mPackageName = packageInfo.packageName;
+        }
+        mPackageInfoLiveData.postValue(packageInfo);
+    }
+
+    @WorkerThread
+    private void generateApkChecksumsAndFetchScanReports() {
+        waitForFile();
+        Path file = Paths.getUnprivileged(mApkFile);
+        Pair<String, String>[] digests = ExUtils.exceptionAsNull(() -> DigestUtils.getDigests(file));
+        mApkChecksumsLiveData.postValue(digests);
+        if (mVt != null && digests != null && FeatureController.isVirusTotalEnabled()) {
+            String md5 = digests[0].second;
+            try {
+                mVt.fetchFileReportOrScan(file, md5, (VirusTotal.FullScanResponseInterface) this);
+            } catch (IOException e) {
+                e.printStackTrace();
+                mVtFileReportLiveData.postValue(null);
+            }
+        } else mVtFileReportLiveData.postValue(null);
+    }
+
+    @WorkerThread
+    private void loadAllClasses() {
+        waitForFile();
+        try {
+            NativeLibraries nativeLibraries = new NativeLibraries(mApkFile);
+            mNativeLibraries = nativeLibraries.getUniqueLibs();
+        } catch (Throwable e) {
+            mNativeLibraries = Collections.emptyList();
+        }
+        try {
+            mDexVfsId = VirtualFileSystem.mount(Uri.fromFile(mApkFile), Paths.getUnprivileged(mApkFile), ContentType2.DEX.getMimeType());
+            DexFileSystem dfs = (DexFileSystem) Objects.requireNonNull(VirtualFileSystem.getFileSystem(mDexVfsId));
+            mAllClasses = dfs.getDexClasses().getBaseClassNames();
+            Collections.sort(mAllClasses);
+        } catch (Throwable e) {
+            e.printStackTrace();
+            mAllClasses = Collections.emptyList();
+        }
+        mAllClassesLiveData.postValue(mAllClasses);
+        loadLibraries();
+    }
+
+    @WorkerThread
+    private void loadTrackers() {
+        if (mAllClasses == null) return;
+        List<SignatureInfo> trackerInfoList = new ArrayList<>();
+        String[] trackerNames = StaticDataset.getTrackerNames();
+        String[] trackerSignatures = StaticDataset.getTrackerCodeSignatures();
+        AtomicIntegerArray signatureCount = new AtomicIntegerArray(trackerSignatures.length);
+        mTrackerClasses = new ArrayList<>();
+        AhoCorasick aho = StaticDataset.getSearchableTrackerSignatures();
+        {
+            // Iterate over all classes
+            ConcurrentLinkedQueue<String> matchedClasses = new ConcurrentLinkedQueue<>();
+            mAllClasses.parallelStream()
+                    .filter(className -> className.length() > 8 && className.contains("."))
+                    .forEach(className -> {
+                        int[] matches = aho.search(className);
+                        if (matches.length > 0) {
+                            matchedClasses.add(className);
+                            for (int idx : matches) {
+                                signatureCount.incrementAndGet(idx);
+                            }
+                        }
+                    });
+            mTrackerClasses.addAll(matchedClasses);
+        }
+        // Iterate over signatures again but this time list only the found ones.
+        for (int i = 0; i < trackerSignatures.length; i++) {
+            if (signatureCount.get(i) == 0) continue;
+            SignatureInfo signatureInfo = new SignatureInfo(trackerSignatures[i], trackerNames[i]);
+            signatureInfo.setCount(signatureCount.get(i));
+            trackerInfoList.add(signatureInfo);
+        }
+        mTrackerClassesLiveData.postValue(trackerInfoList);
+    }
+
+    public void loadLibraries() {
+        if (mAllClasses == null) return;
+        List<SignatureInfo> libraryInfoList = new ArrayList<>();
+        ArrayList<String> missingLibs = new ArrayList<>();
+        String[] libNames = getApplication().getResources().getStringArray(R.array.lib_names);
+        String[] libSignatures = getApplication().getResources().getStringArray(R.array.lib_signatures);
+        String[] libTypes = getApplication().getResources().getStringArray(R.array.lib_types);
+        // The following array is directly mapped to the arrays above
+        AtomicIntegerArray signatureCount = new AtomicIntegerArray(libSignatures.length);
+        try (AhoCorasick aho = new AhoCorasick(libSignatures)) {
+            // Iterate over all classes
+            ConcurrentLinkedQueue<String> missingClasses = new ConcurrentLinkedQueue<>();
+            mAllClasses.parallelStream()
+                    .filter(className -> className.length() > 8 && className.contains("."))
+                    .forEach(className -> {
+                        int[] matches = aho.search(className);
+                        if (matches.length > 0) {
+                            for (int idx : matches) {
+                                signatureCount.incrementAndGet(idx);
+                            }
+                        } else if ((mPackageName != null
+                                && !className.startsWith(mPackageName))
+                                && !SIG_TO_IGNORE.matcher(className).matches()) {
+                            missingClasses.add(className);
+                        }
+                    });
+            missingLibs.addAll(missingClasses);
+        }
+        // Iterate over signatures again but this time list only the found ones.
+        for (int i = 0; i < libSignatures.length; i++) {
+            if (signatureCount.get(i) == 0) continue;
+            SignatureInfo signatureInfo = new SignatureInfo(libSignatures[i], libNames[i], libTypes[i]);
+            signatureInfo.setCount(signatureCount.get(i));
+            libraryInfoList.add(signatureInfo);
+        }
+        mLibraryClassesLiveData.postValue(libraryInfoList);
+
+        if (BuildConfig.DEBUG) {
+            mMissingClassesLiveData.postValue(missingLibs);
+        }
+    }
+
+    @WorkerThread
+    private void cacheFileIfRequired() {
+        // Test if this path is readable
+        if (mApkFile == null || !FileUtils.canReadUnprivileged(mApkFile)) {
+            // Not readable, cache the file
+            try {
+                mApkFile = mFileCache.getCachedFile(Paths.get(mApkUri));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @WorkerThread
+    private void waitForFile() {
+        try {
+            mWaitForFile.await();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    protected void onCleared() {
+        super.onCleared();
+        executor.shutdown();
+        try {
+            VirtualFileSystem.unmount(mDexVfsId);
+        } catch (Throwable e) {
+            e.printStackTrace();
+        }
+    }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_foreground">#FFFFFF</color>
+    <color name="ic_launcher_background">#38aeeb</color>
+    <color name="disabled_user">#BF4F1C14</color>
+    <color name="highlight">#6f5f4f</color>
+    <color name="tracker">#80FF8017</color>
+</resources>

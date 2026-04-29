@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".settings.AboutDeviceActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        style="@style/Widget.MyApp.AppBarLayout">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            style="@style/Widget.MyApp.Toolbar"
+            app:title="@string/toolbar_title_activity_about_device" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <io.github.muntashirakon.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:fastScrollerEnabled="true"
+        app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
+        android:clipToPadding="false"
+        tools:ignore="UnusedAttribute">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/content"
+            android:textIsSelectable="true"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:text="@tools:sample/lorem/random"
+            android:paddingHorizontal="@dimen/padding_large" />
+
+    </io.github.muntashirakon.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

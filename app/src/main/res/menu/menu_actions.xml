@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_search"
+        android:title="@string/action_search"
+        android:icon="@drawable/ic_search"
+        app:showAsAction="always"/>
+    <item
+        android:id="@+id/menu_sort"
+        android:icon="@drawable/ic_sort"
+        android:title="@string/action_sort"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_help"
+        android:icon="@drawable/ic_information"
+        android:title="@string/toolbar_title_activity_user_manual"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_refresh"
+        android:icon="@drawable/ic_refresh"
+        android:title="@string/action_refresh"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_setting"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/toolbar_title_activity_settings"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_code_editor"
+        android:icon="@drawable/ic_edit"
+        android:title="@string/toolbar_title_activity_code_editor"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_terminal"
+        android:icon="@drawable/ic_terminal"
+        android:title="@string/toolbar_title_activity_terminal_emulator"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_data_usage"
+        android:icon="@drawable/ic_data_usage"
+        android:title="@string/toolbar_title_activity_app_usage"
+        app:showAsAction="ifRoom" />
+</menu>

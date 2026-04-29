@@ -1,0 +1,138 @@
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_sort_by_name">依名稱排序</string>
+    <string name="app_sort_by_size">依大小排序</string>
+    <string name="app_sort_by_package">依套件名稱排序</string>
+    <string name="app_sort_by_update_time">依安裝時間排序</string>
+    <string name="app_sort_ascending">正序</string>
+    <string name="app_sort_descending">倒序</string>
+    <string name="toolbar_title_activity_application_manager">App Manager</string>
+    <string name="sdk_info">targetSdk：%1$s，minSdk：%2$d</string>
+    <string name="toolbar_title_activity_null_title">元件管理</string>
+    <string name="toolbar_title_activity_app_components">元件管理</string>
+    <string name="toolbar_title_activity_app_information">應用程式詳細資訊</string>
+    <string name="toolbar_title_activity_help">帮助</string>
+    <string name="missing_image_urls">參數不合法，請確保傳入的網址正確</string>
+    <string name="missing_position">未指定圖片位置或圖片位置超出範圍</string>
+    <string name="missing_exception_message">找不到關鍵參數，請確保參數正確傳遞後再顯示當機訊息</string>
+    <string name="missing_user_answer">缺少必要參數，請確認已傳入參數</string>
+    <string name="missing_package_name">缺少必要參數，請確認已傳入參數</string>
+    <string name="missing_file_path">缺少必要參數，請確認已傳入參數</string>
+    <string name="dialog_title">標題</string>
+    <string name="action_uninstall">解除安裝</string>
+    <string name="action_install">安裝</string>
+    <string name="action_refresh">重新整理</string>
+    <string name="action_confirm">確認</string>
+    <string name="action_accept">接受</string>
+    <string name="action_decline">拒絕</string>
+    <string name="action_sort">排序</string>
+    <string name="action_select_sort">排序方式</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_copy">複製</string>
+    <string name="action_sort_order">排序順序</string>
+    <string name="search_hint">搜尋應用名稱或套件名稱…</string>
+    <string name="action_search">搜尋</string>
+    <string name="app_deleted">應用程式已刪除</string>
+    <string name="app_not_open">無法開啟此應用程式</string>
+    <string name="apk_size">大小</string>
+    <string name="apk_version">版本</string>
+    <string name="apk_sdk">target: min:</string>
+    <string name="apk_package">套件名稱</string>
+    <string name="apk_name">名稱</string>
+    <string name="no_value">未知數值</string>
+    <string name="layout_analyze">版面分析</string>
+    <!-- ABI 架構類型 -->
+    <string name="abi_no_native">無原生函式庫</string>
+    <string name="abi_64bit">64位元應用</string>
+    <string name="abi_32bit">32位元應用</string>
+    <string name="abi_unknown">未知架構</string>
+    <!-- 應用資訊頁面 -->
+    <string name="info_source_dir">資源目錄</string>
+    <string name="info_data_dir">資料目錄</string>
+    <string name="info_protected_data_dir">受保護資料目錄</string>
+    <string name="info_native_lib_dir">原生JNI函式庫目錄</string>
+
+    <string name="info_apk_size">APK大小</string>
+    <string name="info_data_size">資料大小</string>
+    <string name="info_cache_size">快取大小</string>
+    <string name="info_total_size">總計大小</string>
+
+    <string name="info_min_sdk">最低SDK版本</string>
+    <string name="info_target_sdk">目標SDK版本</string>
+    <string name="info_flags">旗標</string>
+    <string name="info_primary_abi">主要ABI架構</string>
+
+    <string name="info_install_time">安裝時間</string>
+    <string name="info_update_time">更新時間</string>
+    <string name="info_uid">使用者ID(UID)</string>
+    <string name="info_main_activity">主Activity</string>
+
+    <string name="info_load_failed">載入失敗</string>
+    <string name="info_unknown_error">未知錯誤</string>
+    <string name="info_unknown">未知</string>
+    <string name="info_java_only">JavaOnly</string>
+    <string name="info_none">無</string>
+    <string name="info_get_failed">取得失敗</string>
+    <string name="info_app_name">應用名</string>
+    <string name="info_system_app">系統應用</string>
+    <string name="info_user_app">使用者應用</string>
+    <string name="info_app_type">應用類型</string>
+    <string name="info_package_name">包名</string>
+    <string name="info_version_name">版本名</string>
+    <string name="info_version_code">版本號</string>
+    <string name="title_select_layout">選擇版面（共%1$d個）</string>
+    <string name="toolbar_title_activity_user_manual">使用手冊</string>
+    <!-- 簽章頁面 -->
+    <string name="title_signatures">應用簽章</string>
+    <string name="signature_verified">✅ 已驗證</string>
+    <string name="signature_invalid">❌ 無效套件名稱</string>
+    <string name="signature_no_cert">❌ 無簽章憑證</string>
+    <string name="signature_load_failed">❌ 載入簽章失敗</string>
+    <string name="signature_scheme_v1">簽章方案: v1</string>
+    <string name="signature_scheme_v2">簽章方案: v2</string>
+    <string name="signature_scheme_v3">簽章方案: v3</string>
+    <string name="signature_scheme_v4">簽章方案: v4</string>
+
+    <string name="signature_certificate">憑證資訊</string>
+    <string name="signature_cert_subject">名稱:</string>
+    <string name="signature_cert_issuer">發行者:</string>
+    <string name="signature_cert_not_before">生效時間:</string>
+    <string name="signature_cert_not_after">到期時間:</string>
+    <string name="signature_cert_serial_number">序號:</string>
+    <string name="signature_cert_version">版本:</string>
+    <string name="signature_cert_valid">有效</string>
+
+    <string name="signature_check_sum">檢查碼</string>
+    <string name="signature_md5">MD5:</string>
+    <string name="signature_sha1">SHA-1:</string>
+    <string name="signature_sha256">SHA-256:</string>
+    <string name="signature_sha384">SHA-384:</string>
+    <string name="signature_sha512">SHA-512:</string>
+
+    <string name="signature_algorithm">簽章演算法</string>
+    <string name="signature_algorithm_name">演算法名稱:</string>
+    <string name="signature_algorithm_oid">演算法OID:</string>
+
+    <string name="signature_hash_failed">計算失敗</string>
+    <string name="signature_cert_validity">有效性:</string>
+    <string name="msg_failed_get_info">取得資訊失敗：%1$s</string>
+    <string name="tab_info">資訊</string>
+    <string name="tab_activity">活動</string>
+    <string name="tab_service">服務</string>
+    <string name="tab_receiver">廣播</string>
+    <string name="tab_provider">內容</string>
+    <string name="tab_permission">權限</string>
+    <string name="tab_signature">簽章</string>
+    <string name="action_scanner">掃描器</string>
+    <string name="search_type_contains">包含</string>
+    <string name="search_type_prefix">前綴</string>
+    <string name="search_type_suffix">後綴</string>
+    <string name="search_type_regular_expressions">正則表達式</string>
+    <string name="all_classes">所有類別</string>
+    <string name="tracker_classes">追蹤器類</string>
+    <string name="toggle_class_listing">切換類別清單</string>
+    <string name="no_tracker_class">沒有追蹤器類別</string>
+    <string name="loading">載入中…</string>
+    <plurals name="classes">
+        <item quantity="other">%1$d類</item>
+    </plurals>
+</resources>
