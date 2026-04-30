@@ -42,7 +42,7 @@ class AppAdapter(
         val packageName: TextView = itemView.findViewById(R.id.packageName)
         val versionInfo: TextView = itemView.findViewById(R.id.versionInfo)
         val systemTag: TextView = itemView.findViewById(R.id.systemTag)
-        val ivMenu: ImageView = itemView.findViewById(R.id.ivMenu)
+//        val ivMenu: ImageView = itemView.findViewById(R.id.ivMenu)
         val appListCardView: MaterialCardView = itemView.findViewById(R.id.appListCardView)
         init {
             // 🔥 只在创建时设置一次边距，性能更好
@@ -83,9 +83,9 @@ class AppAdapter(
             onItemLongClick?.invoke(app)
             true
         }
-        holder.ivMenu.setOnClickListener {
-            onMenuClick?.invoke(app)
-        }
+//        holder.ivMenu.setOnClickListener {
+//            onMenuClick?.invoke(app)
+//        }
         holder.appIcon.setImageResource(android.R.drawable.sym_def_app_icon)
         holder.iconJob = iconScope.launch {
             val icon = try {

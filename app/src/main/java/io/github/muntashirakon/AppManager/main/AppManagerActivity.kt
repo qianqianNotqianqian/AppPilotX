@@ -14,7 +14,6 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.widget.PopupMenu
-import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -22,10 +21,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.textfield.TextInputEditText
-import io.github.muntashirakon.AppManager.R
 import io.github.muntashirakon.AppManager.BaseActivity
+import io.github.muntashirakon.AppManager.R
 import io.github.muntashirakon.AppManager.editor.CodeEditorActivity
 import io.github.muntashirakon.AppManager.enableEdgeToEdgePaddingListener
 import io.github.muntashirakon.AppManager.fm.FmProvider
@@ -126,33 +124,31 @@ class AppManagerActivity : BaseActivity() {
         }
 
         adapter.onItemLongClick = { appInfo ->
-            try {
-                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                intent.data = "package:${appInfo.packageName}".toUri()
-                startActivity(intent)
-            } catch (e: Exception) {
-                toast("无法打开系统详情")
-            }
-        }
-
-        adapter.onMenuClick = { appInfo ->
-            if (appInfo.packageName.isBlank()) {
-                toast(getString(R.string.app_deleted))
-            }
-
             val position = adapter.currentList.indexOf(appInfo)
             val viewHolder = recyclerView.findViewHolderForAdapterPosition(position)
-            val menuView = viewHolder?.itemView?.findViewById<View>(R.id.ivMenu)
 
-            menuView?.let {
+            viewHolder?.itemView?.let {
                 val popup = PopupMenu(this@AppManagerActivity, it)
                 popup.gravity = Gravity.END
-                popup.menu.add(0, 1, 0, "复制包名")
-                popup.menu.add(0, 2, 1, "分享应用")
+                popup.menu.add(0, 1, 0, "应用详情")
+                popup.menu.add(0, 2, 1, "复制包名")
+                popup.menu.add(0, 3, 2, "分享应用")
 
                 popup.setOnMenuItemClickListener { menu ->
                     when (menu.itemId) {
-                        1 -> {
+                        1-> {
+                            try {
+                                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                                intent.data = "package:${appInfo.packageName}".toUri()
+                                startActivity(intent)
+                            } catch (e: Exception) {
+                                toast("无法打开系统详情")
+                            }
+                            if (appInfo.packageName.isBlank()) {
+                                toast(getString(R.string.app_deleted))
+                            }
+                        }
+                        2 -> {
                             ClipboardUtils.copyToClipboard(
                                 this@AppManagerActivity,
                                 "包名",
@@ -161,7 +157,7 @@ class AppManagerActivity : BaseActivity() {
                             toast(appInfo.packageName)
                         }
 
-                        2 -> {
+                        3 -> {
                             shareApkFile(appInfo)
                         }
                     }
@@ -177,7 +173,8 @@ class AppManagerActivity : BaseActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             try {
                 val pkgInfo = packageManager.getPackageInfo(appInfo.packageName, 0)
-                val apkPath = Paths.get(pkgInfo.applicationInfo?.sourceDir ?: throw Exception("APK路径为空"))
+                val apkPath =
+                    Paths.get(pkgInfo.applicationInfo?.sourceDir ?: throw Exception("APK路径为空"))
 
                 val intent = Intent(Intent.ACTION_SEND)
                     .setType(apkPath.type)
@@ -334,16 +331,19 @@ class AppManagerActivity : BaseActivity() {
                 startActivity(Intent(this, SettingsActivity::class.java))
                 return true
             }
+
             R.id.menu_code_editor -> {
                 startActivity(Intent(this, CodeEditorActivity::class.java))
                 return true
             }
+
             R.id.menu_terminal -> {
-                startActivity(Intent(this, TermActivity::class.java));
+                startActivity(Intent(this, TermActivity::class.java))
                 return true
             }
+
             R.id.menu_data_usage -> {
-                startActivity(Intent(this, AppUsageActivity::class.java));
+                startActivity(Intent(this, AppUsageActivity::class.java))
                 return true
             }
         }
