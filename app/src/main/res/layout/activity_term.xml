@@ -30,8 +30,8 @@
                 android:id="@+id/command_output"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:paddingHorizontal="16dp"
+                android:paddingVertical="@dimen/dimen_small"
+                android:paddingHorizontal="@dimen/dimen_medium"
                 android:textIsSelectable="true"
                 android:fontFamily="monospace"
                 android:textSize="12sp"
@@ -44,8 +44,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         app:contentInsetStartWithNavigation="0dp"
-        app:contentInsetStart="@dimen/padding_small"
-        app:contentInsetEnd="@dimen/padding_medium"
+        app:contentInsetStart="@dimen/dimen_small"
+        app:contentInsetEnd="@dimen/dimen_medium"
         app:navigationIcon="@drawable/ic_search">
 
         <androidx.appcompat.widget.LinearLayoutCompat

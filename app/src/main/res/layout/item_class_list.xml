@@ -2,8 +2,8 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:focusable="true"
-    app:cardCornerRadius="24dp"
-    app:strokeWidth="0dp"
+    app:cardCornerRadius="@dimen/dimen_very_large"
+    app:strokeWidth="@dimen/dimen_null"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -15,8 +15,8 @@
         android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
         android:clipToPadding="false"
         android:baselineAligned="false"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp">
+        android:paddingTop="@dimen/dimen_medium"
+        android:paddingBottom="@dimen/dimen_medium">
 
         <TextView android:id="@+id/summary"
             android:layout_width="wrap_content"

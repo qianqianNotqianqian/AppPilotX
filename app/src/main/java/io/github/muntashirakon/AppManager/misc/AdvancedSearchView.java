@@ -61,6 +61,7 @@ public class AdvancedSearchView extends SearchView {
     public static final int SEARCH_TYPE_REGEX = 1 << 3;
     private static final int DEF_STYLE_RES = io.github.muntashirakon.ui.R.style.Widget_AppTheme_SearchView;
     private final ImageView mSearchTypeSelectionButton;
+    @SuppressLint("RestrictedApi")
     private final SearchAutoComplete mSearchSrcTextView;
     private final Drawable mSearchHintIcon;
     private final OnClickListener mOnSearchIconClickListenerSuper;
@@ -306,6 +307,7 @@ public class AdvancedSearchView extends SearchView {
     /**
      * @deprecated This method is ignored. Use {@link #setOnQueryTextListener(OnQueryTextListener)} instead.
      */
+    @Deprecated
     @Override
     public final void setOnQueryTextListener(SearchView.OnQueryTextListener listener) {
         throw new UnsupportedOperationException("Wrong function. Use the other function by the same name.");

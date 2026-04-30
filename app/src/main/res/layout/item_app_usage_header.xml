@@ -17,10 +17,10 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_gravity="center"
-            android:layout_marginStart="@dimen/padding_small"
+            android:layout_marginStart="@dimen/dimen_small"
             android:layout_weight="0"
             android:contentDescription="@string/goto_previous"
-            android:paddingVertical="@dimen/padding_small"
+            android:paddingVertical="@dimen/dimen_small"
             app:icon="@drawable/ic_previous"
             app:iconSize="20dp" />
 
@@ -56,10 +56,10 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_gravity="center"
-            android:layout_marginEnd="@dimen/padding_small"
+            android:layout_marginEnd="@dimen/dimen_small"
             android:layout_weight="0"
             android:contentDescription="@string/next"
-            android:paddingVertical="@dimen/padding_small"
+            android:paddingVertical="@dimen/dimen_small"
             app:icon="@drawable/ic_next"
             app:iconSize="20dp" />
 
@@ -69,7 +69,7 @@
         android:id="@+id/bar_chart"
         android:layout_width="match_parent"
         android:layout_height="150dp"
-        android:layout_margin="@dimen/padding_medium"
+        android:layout_margin="@dimen/dimen_medium"
         android:layout_weight="0"
         android:importantForAccessibility="yes"
         app:gridLineCount="4" />

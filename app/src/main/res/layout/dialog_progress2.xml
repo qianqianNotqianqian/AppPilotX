@@ -3,15 +3,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:paddingHorizontal="@dimen/padding_medium"
-    android:paddingVertical="@dimen/padding_large">
+    android:paddingHorizontal="@dimen/dimen_medium"
+    android:paddingVertical="@dimen/dimen_large">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@android:id/text1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:paddingBottom="@dimen/padding_small"
+        android:paddingBottom="@dimen/dimen_small"
         android:textAppearance="?android:attr/textAppearanceMedium" />
 
     <com.google.android.material.progressindicator.LinearProgressIndicator

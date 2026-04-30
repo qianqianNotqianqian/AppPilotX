@@ -9,8 +9,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="@dimen/padding_small"
-        android:paddingVertical="@dimen/padding_medium">
+        android:paddingHorizontal="@dimen/dimen_small"
+        android:paddingVertical="@dimen/dimen_medium">
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
@@ -23,7 +23,7 @@
                 android:layout_height="48dp"
                 android:layout_weight="0"
                 android:layout_gravity="center"
-                android:layout_marginEnd="@dimen/padding_small"
+                android:layout_marginEnd="@dimen/dimen_small"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.AppTheme.SmallComponent"
                 app:srcCompat="@drawable/ic_audio_file" />
 

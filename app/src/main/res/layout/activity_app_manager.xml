@@ -12,19 +12,20 @@
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
-            style="@style/Widget.MyApp.Toolbar"/>
+            style="@style/Widget.MyApp.Toolbar"
+            app:menu="@menu/menu_actions"/>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/searchLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginBottom="4dp"
+            android:layout_marginHorizontal="@dimen/dimen_medium"
+            android:layout_marginBottom="@dimen/dimen_small"
             android:visibility="gone"
-            app:boxCornerRadiusBottomEnd="16dp"
-            app:boxCornerRadiusBottomStart="16dp"
-            app:boxCornerRadiusTopEnd="16dp"
-            app:boxCornerRadiusTopStart="16dp">
+            app:boxCornerRadiusBottomEnd="@dimen/dimen_medium"
+            app:boxCornerRadiusBottomStart="@dimen/dimen_medium"
+            app:boxCornerRadiusTopEnd="@dimen/dimen_medium"
+            app:boxCornerRadiusTopStart="@dimen/dimen_medium">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/searchEt"

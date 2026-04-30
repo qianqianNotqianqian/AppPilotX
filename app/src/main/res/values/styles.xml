@@ -24,7 +24,9 @@
         <item name="searchViewStyle">@style/Widget.AppTheme.SearchView</item>
         <item name="textInputStyle">@style/Widget.AppTheme.TextInputLayout</item>
         <item name="materialSpinnerStyle">@style/Widget.AppTheme.MaterialSpinner</item>
-        <item name="toolbarStyle">@style/Widget.AppTheme.MaterialToolbar</item>
+        <item name="toolbarStyle">@style/Widget.MyApp.Toolbar</item>
+        <item name="appBarLayoutStyle">@style/Widget.MyApp.AppBarLayout</item>
+        <item name="collapsingToolbarLayoutStyle">@style/Widget.MyApp.CollapsingToolbar</item>
         <item name="multiSelectionActionsView">@style/Widget.AppTheme.MultiSelectionActionsView</item>
 
         <!-- 偏好设置 -->
@@ -51,8 +53,8 @@
         <item name="android:textAppearanceListItem">?attr/textAppearanceTitleMedium</item>
         <item name="android:textAppearanceListItemSecondary">@style/TextAppearance.AppTheme.BodyMedium.Secondary</item>
         <item name="listItemMarginVertical">1dp</item>
-        <item name="listItemMarginHorizontal">@dimen/padding_small</item>
-        <item name="listItemPaddingVertical">@dimen/padding_small</item>
+        <item name="listItemMarginHorizontal">@dimen/dimen_small</item>
+        <item name="listItemPaddingVertical">@dimen/dimen_small</item>
         <item name="listItemPaddingHorizontal">?android:attr/listPreferredItemPaddingStart</item>
         <item name="listItemCornerRadius">24dp</item>
         <item name="listItemIndicatorWidth">9dp</item>
@@ -100,7 +102,7 @@
         <item name="collapsedTitleTextColor">?attr/colorOnSurface</item>
         <item name="expandedTitleTextAppearance">?textAppearanceHeadlineLarge</item>
         <item name="expandedTitleTextColor">?attr/colorOnSurface</item>
-        <item name="expandedTitleMarginStart">24dp</item>
+        <item name="expandedTitleMarginStart">@dimen/dimen_large</item>
         <item name="contentScrim">@android:color/transparent</item>
         <item name="layout_scrollFlags">scroll|exitUntilCollapsed|snap</item>
         <item name="titleCollapseMode">scale</item>
@@ -111,8 +113,8 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">?attr/actionBarSize</item>
         <item name="android:elevation">0dp</item>
-        <item name="android:paddingStart">8dp</item>
-        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingStart">@dimen/dimen_small</item>
+        <item name="android:paddingEnd">@dimen/dimen_small</item>
         <!-- 折叠模式 -->
         <item name="layout_collapseMode">pin</item>
         <!-- 导航图标 -->
@@ -133,15 +135,15 @@
 
     <style name="ImageViewShape">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">12dp</item>
+        <item name="cornerSize">@dimen/dimen_medium</item>
         <item name="cornerFamilyTopLeft">rounded</item>
         <item name="cornerFamilyTopRight">rounded</item>
         <item name="cornerFamilyBottomLeft">rounded</item>
         <item name="cornerFamilyBottomRight">rounded</item>
-        <item name="cornerSizeTopLeft">12dp</item>
-        <item name="cornerSizeTopRight">12dp</item>
-        <item name="cornerSizeBottomLeft">12dp</item>
-        <item name="cornerSizeBottomRight">12dp</item>
+        <item name="cornerSizeTopLeft">@dimen/dimen_medium</item>
+        <item name="cornerSizeTopRight">@dimen/dimen_medium</item>
+        <item name="cornerSizeBottomLeft">@dimen/dimen_medium</item>
+        <item name="cornerSizeBottomRight">@dimen/dimen_medium</item>
     </style>
 
     <style name="TabLayout">
@@ -157,8 +159,8 @@
         <item name="tabIconTint">?colorPrimary</item>
         <item name="tabMinWidth">0dp</item>
         <item name="tabMode">auto</item>
-        <item name="tabPaddingEnd">12dp</item>
-        <item name="tabPaddingStart">12dp</item>
+        <item name="tabPaddingEnd">@dimen/dimen_medium</item>
+        <item name="tabPaddingStart">@dimen/dimen_medium</item>
         <item name="tabRippleColor">@android:color/transparent</item>
         <item name="tabSelectedTextColor">?colorOnSecondaryContainer</item>
         <item name="tabTextAppearance">@style/TabTextAppearance</item>

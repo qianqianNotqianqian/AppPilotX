@@ -4,5 +4,18 @@
     <dimen name="icon_size">40dp</dimen>
     <dimen name="title_font">16sp</dimen>
     <dimen name="subtitle_font">14sp</dimen>
-    <dimen name="app_widget_background_padding">16dp</dimen>
+    <dimen name="dimen_app_widget_background">12dp</dimen>
+    <dimen name="dimen_null">0dp</dimen>
+    <dimen name="dimen_very_large">24dp</dimen>
+    <dimen name="dimen_large">18dp</dimen>
+    <dimen name="dimen_medium">12dp</dimen>
+    <dimen name="dimen_small">6dp</dimen>
+    <dimen name="dimen_very_small">3dp</dimen>
+
+    <dimen name="font_size_larger">16sp</dimen>
+    <dimen name="font_size_large">14sp</dimen>
+    <dimen name="font_size_medium">12sp</dimen>
+    <dimen name="font_size_small">10sp</dimen>
+    <dimen name="font_size_smaller">9sp</dimen>
+
 </resources>

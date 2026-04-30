@@ -29,8 +29,8 @@
             android:id="@+id/search_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="@dimen/padding_medium"
-            android:paddingVertical="8dp"
+            android:paddingHorizontal="@dimen/dimen_medium"
+            android:paddingVertical="@dimen/dimen_small"
             android:orientation="vertical"
             android:visibility="gone"
             tools:visibility="visible">
@@ -82,7 +82,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_gravity="center_vertical"
-                    android:paddingHorizontal="16dp"
+                    android:paddingHorizontal="@dimen/dimen_medium"
                     android:singleLine="true"
                     android:ellipsize="end"
                     tools:text="10 results" />
@@ -147,8 +147,8 @@
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="4dp"
+            android:paddingHorizontal="@dimen/dimen_small"
+            android:paddingVertical="@dimen/dimen_very_small"
             android:orientation="horizontal">
 
             <com.google.android.material.textview.MaterialTextView
@@ -193,10 +193,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="13dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:paddingTop="0dp"
-                android:paddingBottom="0dp"
+                android:insetTop="@dimen/dimen_null"
+                android:insetBottom="@dimen/dimen_null"
+                android:paddingTop="@dimen/dimen_null"
+                android:paddingBottom="@dimen/dimen_null"
                 android:layout_weight="1"
                 android:gravity="center"
                 app:icon="@drawable/ic_unlock"

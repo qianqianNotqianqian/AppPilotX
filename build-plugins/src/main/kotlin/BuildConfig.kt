@@ -5,8 +5,8 @@ import org.gradle.api.JavaVersion
 
 object BuildConfig {
     const val APPLICATION_NAME = "AppPilotX"
-    const val APPLICATION_VERSION_NAME = "26.04.17"
-    val APPLICATION_VERSION_CODE = 260417
+    const val APPLICATION_VERSION_NAME = "26.04.30"
+    val APPLICATION_VERSION_CODE = 260430
     const val APPLICATION_ID = "io.github.muntashirakon.AppManager"
     const val APPLICATION_DOC_ID = "io.github.muntashirakon.AppManager.doc"
     const val DEBUG_APPLICATION_ID_SUFFIX = ".debug"

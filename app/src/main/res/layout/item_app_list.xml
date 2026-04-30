@@ -13,7 +13,7 @@
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/systemTag"
             android:layout_width="match_parent"
-            android:layout_height="4dp"
+            android:layout_height="@dimen/dimen_very_small"
             android:background="@drawable/bg_system_app"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="12dp"
+            android:padding="@dimen/dimen_medium"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -40,7 +40,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="@dimen/dimen_medium"
                 android:layout_weight="1"
                 android:orientation="vertical">
 

@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical|start"
-            android:layout_marginHorizontal="@dimen/padding_large"
+            android:layout_marginHorizontal="@dimen/dimen_medium"
             android:nextFocusDown="@id/recycler_view"
             tools:hint="Interval" />
 

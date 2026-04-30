@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:layout_marginEnd="@dimen/padding_small"
+            android:layout_marginEnd="@dimen/dimen_small"
             android:orientation="vertical">
 
             <FrameLayout
@@ -66,8 +66,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp">
+            android:paddingTop="@dimen/dimen_medium"
+            android:paddingBottom="@dimen/dimen_medium">
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@android:id/title"
@@ -98,8 +98,8 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="end|center_vertical"
-            android:paddingStart="16dp"
-            android:paddingEnd="0dp"
+            android:paddingStart="@dimen/dimen_medium"
+            android:paddingEnd="@dimen/dimen_null"
             android:orientation="vertical" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
