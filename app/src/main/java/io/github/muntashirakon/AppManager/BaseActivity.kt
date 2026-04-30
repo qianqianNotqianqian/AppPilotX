@@ -23,11 +23,14 @@ import com.google.android.material.color.MaterialColors
 import io.github.muntashirakon.AppManager.self.SelfPermissions
 
 abstract class BaseActivity : AppCompatActivity() {
+    protected open fun showHomeAsUpEnabled(): Boolean = true
+
     companion object {
         val ASKED_PERMISSIONS: HashMap<String, Boolean> = HashMap<String, Boolean>().apply {
             // (permission, required) pairs
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 put(Manifest.permission.POST_NOTIFICATIONS, false)
+                put(Manifest.permission.QUERY_ALL_PACKAGES, false)
             }
         }
     }
@@ -39,12 +42,12 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         if (!initPermissionChecks(true)) {
             onAuthenticated(savedInstanceState)
             initBaseToolbar()
             val appBarLayout: AppBarLayout? = findViewById(R.id.appBarLayout)
             appBarLayout?.enableEdgeToEdgePaddingListener()
+            enableEdgeToEdge()
         }
     }
 
@@ -60,8 +63,8 @@ abstract class BaseActivity : AppCompatActivity() {
             )
             supportActionBar?.apply {
                 setHomeAsUpIndicator(R.drawable.ic_arrow_back)
-                setDisplayHomeAsUpEnabled(true)
-                setDisplayUseLogoEnabled(true)
+                setDisplayHomeAsUpEnabled(showHomeAsUpEnabled())
+                setDisplayUseLogoEnabled(showHomeAsUpEnabled())
             }
 
             val overflowIcon: Drawable? = ContextCompat.getDrawable(this, R.drawable.ic_more_vert)

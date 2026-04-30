@@ -60,13 +60,10 @@ class AppManagerActivity : BaseActivity() {
             }
         }
     }
+    override fun showHomeAsUpEnabled(): Boolean = false
 
     override fun onAuthenticated(savedInstanceState: Bundle?) {
         setContentView(R.layout.activity_app_manager)
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(false)
-            setDisplayUseLogoEnabled(false)
-        }
         initViews()
         viewModel = ViewModelProvider(this)[AppViewModel::class.java]
         onBackPressedDispatcher.addCallback(this, mOnBackPressedCallback)
